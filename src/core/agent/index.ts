@@ -11,21 +11,21 @@ export { type ApprovalCallback, ClaudianService, type QueryOptions } from './Cla
 // iFlow SDK (new)
 export {
   type ApprovalCallback as IFlowApprovalCallback,
-  IFlowService,
   type QueryOptions as IFlowQueryOptions,
+  IFlowService,
 } from './IFlowService';
 
 // Service factory (recommended way to create services)
 export {
-  createAgentService,
   type AgentServiceType,
+  createAgentService,
   type IAgentService,
 } from './ServiceFactory';
 
 // Query adapter (for services that need direct SDK access)
 export {
-  query,
   isUsingIFlow,
+  query,
   type QueryAdapterOptions,
   type QueryMessage,
   type QueryResponse,

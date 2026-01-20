@@ -7,11 +7,21 @@ import type { SdkBeta } from '@anthropic-ai/claude-agent-sdk';
 /** Model identifier (string to support custom models via environment variables). */
 export type ClaudeModel = string;
 
-/** Default Claude model options. */
+/** Default model options. */
 export const DEFAULT_CLAUDE_MODELS: { value: ClaudeModel; label: string; description: string }[] = [
-  { value: 'haiku', label: 'Haiku', description: 'Fast and efficient' },
-  { value: 'sonnet', label: 'Sonnet', description: 'Balanced performance' },
-  { value: 'opus', label: 'Opus', description: 'Most capable' },
+  // Claude models (via iFlow)
+  { value: 'ide-idealab/claude4.5-opus', label: 'Claude 4.5 Opus', description: 'Most capable' },
+  { value: 'ide-idealab/claude4.5-sonnet', label: 'Claude 4.5 Sonnet', description: 'Balanced' },
+  // GLM models
+  { value: 'glm-4.7', label: 'GLM-4.7', description: 'Zhipu GLM-4.7 (recommend)' },
+  // DeepSeek
+  { value: 'deepseek-v3.2-chat', label: 'DeepSeek V3.2', description: 'DeepSeek-V3.2' },
+  // Qwen
+  { value: 'qwen3-coder-plus', label: 'Qwen3 Coder+', description: 'Qwen3-Coder-Plus' },
+  // Kimi
+  { value: 'kimi-k2-thinking', label: 'Kimi K2 Thinking', description: 'Kimi-K2-Thinking' },
+  // iFlow
+  { value: 'iFlow-ROME-30BA3B', label: 'iFlow ROME', description: 'iFlow-ROME-30BA3B (fast)' },
 ];
 
 /** 1M context beta flag. */
@@ -66,7 +76,11 @@ export const THINKING_BUDGETS: { value: ThinkingBudget; label: string; tokens: n
 
 /** Default thinking budget per model tier. */
 export const DEFAULT_THINKING_BUDGET: Record<string, ThinkingBudget> = {
-  'haiku': 'off',
-  'sonnet': 'low',
-  'opus': 'medium',
+  'ide-idealab/claude4.5-opus': 'medium',
+  'ide-idealab/claude4.5-sonnet': 'low',
+  'glm-4.7': 'off',
+  'deepseek-v3.2-chat': 'off',
+  'qwen3-coder-plus': 'off',
+  'kimi-k2-thinking': 'medium',
+  'iFlow-ROME-30BA3B': 'off',
 };

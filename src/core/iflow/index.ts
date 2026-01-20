@@ -8,9 +8,9 @@ export { IFlowClient } from './IFlowClient';
 export {
   isSessionInitEvent,
   isStreamChunk,
-  transformIFlowMessage,
   type SessionInitEvent,
   type TransformEvent,
+  transformIFlowMessage,
   type TransformOptions,
 } from './transformIFlowMessage';
 export type {

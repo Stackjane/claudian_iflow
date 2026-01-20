@@ -6,11 +6,11 @@
  */
 
 import type ClaudianPlugin from '../../main';
-import type { ImageAttachment, ChatMessage, StreamChunk } from '../types';
 import type { McpServerManager } from '../mcp';
+import type { ChatMessage, ImageAttachment, StreamChunk } from '../types';
 import { ClaudianService } from './ClaudianService';
 import { SDK_BACKEND } from './config';
-import { IFlowService, type QueryOptions, type ApprovalCallback } from './IFlowService';
+import { type ApprovalCallback,IFlowService, type QueryOptions } from './IFlowService';
 
 /**
  * Common interface for agent services.

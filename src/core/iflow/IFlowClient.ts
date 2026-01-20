@@ -13,19 +13,19 @@
  * 5. Receive session/update notifications via stdout
  */
 
+import { type ChildProcess,spawn } from 'child_process';
 import * as fs from 'fs';
 import * as path from 'path';
-import { spawn, type ChildProcess } from 'child_process';
 
 import type {
+  AssistantMessage,
   IFlowMessage,
   IFlowOptions,
   IFlowQueryOptions,
   IIFlowClient,
-  AssistantMessage,
+  PlanEntry,
   ToolCallMessage,
   ToolCallStatus,
-  PlanEntry,
 } from './types';
 
 // ============================================
@@ -246,8 +246,8 @@ export class IFlowClient implements IIFlowClient {
       ...options,
     };
     
-    // Enable debug logging via environment or options
-    this.debugEnabled = options.debug ?? (process.env.IFLOW_DEBUG === 'true');
+    // Enable debug logging via environment or options (default: true for debugging)
+    this.debugEnabled = options.debug ?? (process.env.IFLOW_DEBUG !== 'false');
   }
 
   /**
@@ -530,7 +530,7 @@ export class IFlowClient implements IIFlowClient {
   async initializeQueryInternal(
     content: string,
     images?: Array<{ data: string; mediaType: string }>,
-    _options?: IFlowQueryOptions
+    options?: IFlowQueryOptions
   ): Promise<void> {
     if (!this.isConnected()) {
       await this.connect();
@@ -557,11 +557,16 @@ export class IFlowClient implements IIFlowClient {
       }
     }
 
-    this.log('Sending prompt...');
+    // Log the model being used
+    const model = options?.model || 'default';
+    this.log('Sending prompt with model:', model);
     
     this.sendRequest('session/prompt', {
       sessionId: this.sessionId,
       prompt: promptContent,
+      model: options?.model,
+      systemPrompt: options?.systemPrompt,
+      maxThinkingTokens: options?.maxThinkingTokens,
     }).then((result) => {
       this.log('Prompt turn completed:', result);
       this.clearActivityTimer();

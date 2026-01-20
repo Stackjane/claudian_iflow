@@ -13,20 +13,20 @@
 import { Notice } from 'obsidian';
 
 import type ClaudianPlugin from '../../main';
+import { stripCurrentNotePrefix } from '../../utils/context';
 import { getEnhancedPath, parseEnvironmentVariables } from '../../utils/env';
 import { getVaultPath } from '../../utils/path';
 import {
   buildContextFromHistory,
   buildPromptWithHistoryContext,
 } from '../../utils/session';
-import { stripCurrentNotePrefix } from '../../utils/context';
 import {
   IFlowClient,
-  transformIFlowMessage,
-  isStreamChunk,
+  type IFlowMessage,
   type IFlowOptions,
   type IFlowQueryOptions,
-  type IFlowMessage,
+  isStreamChunk,
+  transformIFlowMessage,
 } from '../iflow';
 import type { McpServerManager } from '../mcp';
 import { buildSystemPrompt } from '../prompts/mainAgent';
